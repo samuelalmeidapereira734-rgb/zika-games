@@ -3,224 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Desbloqueie seu acesso | Zika Games 7</title>
-<meta name="description" content="Desbloqueie seu acesso aos melhores jogos mobile no Zika Games 7.">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Zika Games 7 - Loja de jogos mobile para Android.">
+<title>Zika Games 7 - Loja de Jogos Mobile</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070e19;color:white;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{background:#0b1727;border-bottom:1px solid #20344b;padding:17px}
+.nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#42ff78}
+.cart{background:#173c2a;color:#62ff91;padding:12px 16px;border:1px solid #42ff78;border-radius:10px;font-weight:bold;cursor:pointer}
+.hero{max-width:1200px;margin:30px auto;padding:45px 25px;border-radius:20px;background:linear-gradient(120deg,#102c42,#102d23);text-align:center}
+.hero h1{font-size:clamp(30px,6vw,55px);margin-bottom:15px}
+.hero h1 span{color:#55ff83}
+.hero p{color:#c0d0df;line-height:1.6}
+.hero a{display:inline-block;background:#54f77d;color:#06130a;padding:15px 24px;border-radius:10px;font-weight:900;margin-top:22px}
+.promo{max-width:1200px;margin:25px auto;background:#10271f;border:1px solid #28613b;border-radius:15px;padding:20px;text-align:center}
+.promo h2{color:#65ff8c;font-size:21px}
+.timer{font-size:27px;font-weight:900;color:#fff;margin-top:10px}
+main{max-width:1200px;margin:35px auto;padding:0 15px}
+.section-title{font-size:27px;margin-bottom:20px}
+.section-title span{color:#58ff83}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#101e30;border:1px solid #263c53;border-radius:15px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#53ff80}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.info{padding:15px}
+.tag{display:inline-block;background:#16472c;color:#65ff8c;padding:6px 9px;border-radius:6px;font-size:11px;font-weight:bold;margin-bottom:10px}
+.card h3{font-size:17px;min-height:42px;margin-bottom:12px}
+.old{color:#8798a9;text-decoration:line-through;font-size:13px}
+.price{font-size:27px;font-weight:900;color:#5cff86;margin:5px 0}
+.discount{color:#a6ffba;font-size:12px;font-weight:bold}
+.actions{display:flex;gap:8px;margin-top:15px}
+.buy,.add{flex:1;text-align:center;border:0;padding:12px 5px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer}
+.buy{background:#55f77c;color:#07140b}
+.add{background:#203c58;color:white}
+.buy:hover,.add:hover{filter:brightness(1.15)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:40px 0}
+.benefits div{background:#101e30;border:1px solid #263c53;padding:20px;border-radius:12px;text-align:center}
+.benefits p{font-size:12px;color:#aebdce;margin-top:8px;line-height:1.5}
+footer{text-align:center;padding:30px;background:#091421;color:#91a4b9;font-size:12px;line-height:2}
+.drawer{display:none;position:fixed;inset:0;background:#07111f;z-index:10;padding:25px;overflow:auto}
+.drawer.active{display:block}
+.drawer h2{margin-bottom:20px}
+.close{background:#263b51;color:white;padding:10px 16px;border:0;border-radius:8px;float:right}
+.item{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #263c53;gap:12px}
+.item button{background:#203c58;color:white;border:0;padding:8px;border-radius:7px}
+.total{font-size:22px;margin:25px 0;color:#5cff86}
+.note{color:#aebdce;font-size:13px;line-height:1.6}
+@media(max-width:900px){.games{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){
+.games{gap:10px}
+.card img{height:125px}
+.info{padding:10px}
+.card h3{font-size:14px;min-height:36px}
+.price{font-size:22px}
+.actions{flex-direction:column}
+.hero{margin:15px;padding:35px 15px}
+.promo{margin:15px}
+.benefits{grid-template-columns:1fr}
 }
-
-body {
-    font-family: Arial, sans-serif;
-    background: radial-gradient(circle at top, #12376b, #05080e 70%);
-    color: white;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-}
-
-.container {
-    width: 100%;
-    max-width: 430px;
-    background: #0b1220;
-    border: 1px solid #1680ff;
-    border-radius: 20px;
-    padding: 28px 20px;
-    text-align: center;
-    box-shadow: 0 0 30px rgba(0,120,255,.25);
-}
-
-.logo {
-    font-size: 34px;
-    font-weight: 900;
-    color: #1685ff;
-    text-shadow: 0 0 15px #087bff;
-    margin-bottom: 10px;
-}
-
-.subtitulo {
-    color: #aebed3;
-    font-size: 14px;
-    margin-bottom: 28px;
-}
-
-h2 {
-    font-size: 23px;
-    margin-bottom: 12px;
-}
-
-.descricao {
-    color: #b7c4d6;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.anuncio {
-    min-height: 120px;
-    background: #111c2c;
-    border: 1px dashed #1685ff;
-    border-radius: 12px;
-    margin: 25px 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    color: #9bcaff;
-    font-size: 13px;
-}
-
-.anuncio strong {
-    color: white;
-    font-size: 15px;
-}
-
-#timer {
-    color: #1685ff;
-    font-size: 19px;
-    font-weight: bold;
-    margin: 22px 0;
-}
-
-.barra {
-    width: 100%;
-    height: 9px;
-    background: #202c3d;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 23px;
-}
-
-.progresso {
-    width: 0%;
-    height: 100%;
-    background: #1685ff;
-    transition: width 1s linear;
-}
-
-.botao {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    background: #167cff;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    text-decoration: none;
-    opacity: .5;
-    pointer-events: none;
-}
-
-.botao.liberado {
-    opacity: 1;
-    pointer-events: auto;
-    box-shadow: 0 0 18px rgba(22,124,255,.5);
-}
-
-.botao.liberado:hover {
-    background: #0863d5;
-}
-
-.rodape {
-    margin-top: 25px;
-    font-size: 12px;
-    color: #78889e;
-}
-
-.rodape a {
-    color: #8bbcff;
-    text-decoration: none;
-    margin: 5px;
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+<div class="nav">
+<div class="logo">ZIKA<span>GAMES</span> 7</div>
+<button class="cart" onclick="abrirCarrinho()">🛒 Carrinho (<span id="quantidade">0</span>)</button>
+</div>
+</header>
 
-    <div class="logo">🎮 ZIKA GAMES 7</div>
+<section class="hero">
+<h1>SUA LOJA DE JOGOS <span>MOBILE!</span></h1>
+<p>Os melhores jogos para Android em um só lugar.<br>Escolha seu jogo favorito e aproveite nossas ofertas especiais!</p>
+<a href="#jogos">🔥 VER TODOS OS JOGOS</a>
+</section>
 
-    <div class="subtitulo">
-        O seu universo de jogos mobile!
-    </div>
+<section class="promo">
+<h2>🔥 MEGA OFERTAS ZIKA GAMES 7</h2>
+<p>Campanha promocional de 24 horas</p>
+<div class="timer" id="contador">24:00:00</div>
+</section>
 
-    <h2>🔓 Desbloqueie seu acesso</h2>
+<main id="jogos">
+<h2 class="section-title">🎮 NOSSOS <span>JOGOS</span></h2>
+<div class="games" id="lista"></div>
 
-    <p class="descricao">
-        Você está quase lá! Prepare-se para conhecer
-        os melhores jogos para celular.
-    </p>
+<div class="benefits">
+<div><h3>🎮 Jogos Mobile</h3><p>Confira nossa seleção de jogos para Android.</p></div>
+<div><h3>🔒 Checkout</h3><p>Pagamento realizado na página de checkout da Mivvo.</p></div>
+<div><h3>🔥 Promoções</h3><p>Preços especiais nos jogos selecionados.</p></div>
+</div>
+</main>
 
-    <div class="anuncio">
-        <strong>ESPAÇO PARA ANÚNCIO</strong>
-        <span>Área reservada para publicidade</span>
-    </div>
+<footer>
+<div class="logo">ZIKA<span style="color:#55ff83">GAMES</span> 7</div>
+<p>Loja de Jogos Mobile</p>
+<p>© 2026 Zika Games 7 - Todos os direitos reservados.</p>
+</footer>
 
-    <div id="timer">
-        Preparando seu acesso: 10 segundos
-    </div>
-
-    <div class="barra">
-        <div class="progresso" id="progresso"></div>
-    </div>
-
-    <a href="links.html" class="botao" id="botao">
-        AGUARDE...
-    </a>
-
-    <div class="rodape">
-        © 2026 Zika Games 7
-        <br><br>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="privacidade.html">Privacidade</a>
-        <a href="termos.html">Termos de uso</a>
-        <a href="contato.html">Contato</a>
-    </div>
-
+<div class="drawer" id="carrinho">
+<button class="close" onclick="fecharCarrinho()">FECHAR ✕</button>
+<h2>🛒 MEU CARRINHO</h2>
+<div id="itens"></div>
+<div class="total">Total: <span id="total">R$ 0,00</span></div>
+<p class="note">Cada jogo possui um checkout individual. Para concluir a compra, clique no botão de checkout do produto escolhido. O carrinho organiza os produtos, mas não combina vários itens em um único pagamento.</p>
 </div>
 
 <script>
-let segundos = 10;
+const jogos=[
+{
+nome:"DFL 2027",
+imagem:"imagens/dfl.jpg",
+antigo:15,
+preco:12.90,
+desconto:"14%",
+link:"https://app.mivvo.com.br/checkout/01a16a5a-c253-72b9-8add-2ff5d6b1b895"
+},
+{
+nome:"EAFC 2027",
+imagem:"imagens/eafc.jpg",
+antigo:18.49,
+preco:15.90,
+desconto:"14%",
+link:"https://app.mivvo.com.br/checkout/01a1d28a-ea09-7243-88bb-ef4d2e22b79a"
+},
+{
+nome:"Euro Truck Simulator 2",
+imagem:"imagens/eurotruck.jpg",
+antigo:14.99,
+preco:11.90,
+desconto:"21%",
+link:"https://app.mivvo.com.br/checkout/01a1d7ed-6236-73f8-a28d-f39aec6aa050"
+},
+{
+nome:"EFootball PES 2027",
+imagem:"imagens/efootball.jpg",
+antigo:12.50,
+preco:9.90,
+desconto:"21%",
+link:"https://app.mivvo.com.br/checkout/01a1f9e7-5c85-73ba-8b63-f40cbc858a34"
+},
+{
+nome:"Emulador Retrobox",
+imagem:"imagens/retrobox.jpg",
+antigo:20,
+preco:16.90,
+desconto:"16%",
+link:"https://app.mivvo.com.br/checkout/01a21a3e-38ee-7105-9e9c-f7b456bb4d6d"
+},
+{
+nome:"Complexo Favela",
+imagem:"imagens/favela.jpg",
+antigo:12.50,
+preco:9.90,
+desconto:"21%",
+link:"https://app.mivvo.com.br/checkout/01a22328-7cf6-7ab3-9cfe-43dd45875a10"
+},
+{
+nome:"PES 2027",
+imagem:"imagens/pes.jpg",
+antigo:14.99,
+preco:11.90,
+desconto:"21%",
+link:"https://app.mivvo.com.br/checkout/01a2377e-7b8e-78bc-8408-691320e6e1aa"
+},
+{
+nome:"Simulador de Fazenda Mobile",
+imagem:"imagens/fazenda.jpg",
+antigo:13.49,
+preco:10.90,
+desconto:"19%",
+link:"https://app.mivvo.com.br/checkout/01a23806-7dcd-7548-a3ab-e4f87db6b876"
+}
+];
 
-const timer = document.getElementById("timer");
-const botao = document.getElementById("botao");
-const progresso = document.getElementById("progresso");
+const dinheiro=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const lista=document.getElementById("lista");
+let carrinho=[];
 
-const intervalo = setInterval(function() {
+jogos.forEach((j,i)=>{
+lista.innerHTML+=`
+<article class="card">
+<img src="${j.imagem}" alt="${j.nome}" loading="lazy">
+<div class="info">
+<span class="tag">🔥 ${j.desconto} DE DESCONTO</span>
+<h3>${j.nome}</h3>
+<div class="old">De ${dinheiro(j.antigo)}</div>
+<div class="price">${dinheiro(j.preco)}</div>
+<div class="discount">OFERTA ESPECIAL</div>
+<div class="actions">
+<a class="buy" href="${j.link}" target="_blank" rel="noopener">COMPRAR</a>
+<button class="add" onclick="adicionar(${i})">+ CARRINHO</button>
+</div>
+</div>
+</article>`;
+});
 
-    segundos--;
+function adicionar(i){
+carrinho.push(i);
+atualizar();
+abrirCarrinho();
+}
 
-    timer.textContent =
-        "Preparando seu acesso: " + segundos + " segundos";
+function remover(pos){
+carrinho.splice(pos,1);
+atualizar();
+}
 
-    progresso.style.width =
-        ((10 - segundos) * 10) + "%";
+function atualizar(){
+document.getElementById("quantidade").textContent=carrinho.length;
+document.getElementById("total").textContent=dinheiro(
+carrinho.reduce((s,i)=>s+jogos[i].preco,0)
+);
 
-    if (segundos <= 0) {
+document.getElementById("itens").innerHTML=carrinho.map((i,pos)=>`
+<div class="item">
+<div>
+<strong>${jogos[i].nome}</strong><br>
+<span style="color:#55ff83">${dinheiro(jogos[i].preco)}</span>
+<br><a href="${jogos[i].link}" target="_blank" rel="noopener" style="color:#55ff83;font-size:12px">IR AO CHECKOUT</a>
+</div>
+<button onclick="remover(${pos})">REMOVER</button>
+</div>
+`).join("") || "<p>Seu carrinho está vazio.</p>";
+}
 
-        clearInterval(intervalo);
+function abrirCarrinho(){
+document.getElementById("carrinho").classList.add("active");
+}
+function fecharCarrinho(){
+document.getElementById("carrinho").classList.remove("active");
+}
 
-        timer.textContent = "✅ Seu acesso está liberado!";
+// Contador de campanha: 24 horas por navegador.
+// Não representa uma data oficial de vencimento dos preços.
+const chave="zika_inicio_promocao";
+let inicio=Number(localStorage.getItem(chave));
+if(!inicio){inicio=Date.now();localStorage.setItem(chave,inicio)}
+const fim=inicio+86400000;
 
-        progresso.style.width = "100%";
-
-        botao.textContent = "🚀 ENTRAR NOS JOGOS";
-
-        botao.classList.add("liberado");
-    }
-
-}, 1000);
+function contar(){
+let restante=Math.max(0,fim-Date.now());
+let h=Math.floor(restante/3600000);
+let m=Math.floor(restante%3600000/60000);
+let s=Math.floor(restante%60000/1000);
+document.getElementById("contador").textContent=
+[h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
+}
+contar();
+setInterval(contar,1000);
+atualizar();
 </script>
 
 </body>
