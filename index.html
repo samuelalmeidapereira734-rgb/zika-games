@@ -1,265 +1,87 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07111f">
-<meta name="description" content="Zika Games 7 - Loja de jogos mobile para Android.">
-<title>Zika Games 7 - Loja de Jogos Mobile</title>
-
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zika Games 7 | Loja de Jogos Mobile</title>
+<meta name="description" content="Ofertas especiais de jogos mobile para Android na Zika Games 7.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#070e19;color:white;font-family:Arial,sans-serif}
-a{text-decoration:none;color:inherit}
-header{background:#0b1727;border-bottom:1px solid #20344b;padding:17px}
-.nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900}
-.logo span{color:#42ff78}
-.cart{background:#173c2a;color:#62ff91;padding:12px 16px;border:1px solid #42ff78;border-radius:10px;font-weight:bold;cursor:pointer}
-.hero{max-width:1200px;margin:30px auto;padding:45px 25px;border-radius:20px;background:linear-gradient(120deg,#102c42,#102d23);text-align:center}
-.hero h1{font-size:clamp(30px,6vw,55px);margin-bottom:15px}
-.hero h1 span{color:#55ff83}
-.hero p{color:#c0d0df;line-height:1.6}
-.hero a{display:inline-block;background:#54f77d;color:#06130a;padding:15px 24px;border-radius:10px;font-weight:900;margin-top:22px}
-.promo{max-width:1200px;margin:25px auto;background:#10271f;border:1px solid #28613b;border-radius:15px;padding:20px;text-align:center}
-.promo h2{color:#65ff8c;font-size:21px}
-.timer{font-size:27px;font-weight:900;color:#fff;margin-top:10px}
-main{max-width:1200px;margin:35px auto;padding:0 15px}
-.section-title{font-size:27px;margin-bottom:20px}
-.section-title span{color:#58ff83}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:#101e30;border:1px solid #263c53;border-radius:15px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#53ff80}
-.card img{width:100%;height:190px;object-fit:cover;display:block}
-.info{padding:15px}
-.tag{display:inline-block;background:#16472c;color:#65ff8c;padding:6px 9px;border-radius:6px;font-size:11px;font-weight:bold;margin-bottom:10px}
-.card h3{font-size:17px;min-height:42px;margin-bottom:12px}
-.old{color:#8798a9;text-decoration:line-through;font-size:13px}
-.price{font-size:27px;font-weight:900;color:#5cff86;margin:5px 0}
-.discount{color:#a6ffba;font-size:12px;font-weight:bold}
-.actions{display:flex;gap:8px;margin-top:15px}
-.buy,.add{flex:1;text-align:center;border:0;padding:12px 5px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer}
-.buy{background:#55f77c;color:#07140b}
-.add{background:#203c58;color:white}
-.buy:hover,.add:hover{filter:brightness(1.15)}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:40px 0}
-.benefits div{background:#101e30;border:1px solid #263c53;padding:20px;border-radius:12px;text-align:center}
-.benefits p{font-size:12px;color:#aebdce;margin-top:8px;line-height:1.5}
-footer{text-align:center;padding:30px;background:#091421;color:#91a4b9;font-size:12px;line-height:2}
-.drawer{display:none;position:fixed;inset:0;background:#07111f;z-index:10;padding:25px;overflow:auto}
-.drawer.active{display:block}
-.drawer h2{margin-bottom:20px}
-.close{background:#263b51;color:white;padding:10px 16px;border:0;border-radius:8px;float:right}
-.item{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #263c53;gap:12px}
-.item button{background:#203c58;color:white;border:0;padding:8px;border-radius:7px}
-.total{font-size:22px;margin:25px 0;color:#5cff86}
-.note{color:#aebdce;font-size:13px;line-height:1.6}
-@media(max-width:900px){.games{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:500px){
-.games{gap:10px}
-.card img{height:125px}
-.info{padding:10px}
-.card h3{font-size:14px;min-height:36px}
-.price{font-size:22px}
-.actions{flex-direction:column}
-.hero{margin:15px;padding:35px 15px}
-.promo{margin:15px}
-.benefits{grid-template-columns:1fr}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="nav">
-<div class="logo">ZIKA<span>GAMES</span> 7</div>
-<button class="cart" onclick="abrirCarrinho()">🛒 Carrinho (<span id="quantidade">0</span>)</button>
-</div>
-</header>
-
-<section class="hero">
-<h1>SUA LOJA DE JOGOS <span>MOBILE!</span></h1>
-<p>Os melhores jogos para Android em um só lugar.<br>Escolha seu jogo favorito e aproveite nossas ofertas especiais!</p>
-<a href="#jogos">🔥 VER TODOS OS JOGOS</a>
-</section>
-
-<section class="promo">
-<h2>🔥 MEGA OFERTAS ZIKA GAMES 7</h2>
-<p>Campanha promocional de 24 horas</p>
-<div class="timer" id="contador">24:00:00</div>
-</section>
-
-<main id="jogos">
-<h2 class="section-title">🎮 NOSSOS <span>JOGOS</span></h2>
-<div class="games" id="lista"></div>
-
-<div class="benefits">
-<div><h3>🎮 Jogos Mobile</h3><p>Confira nossa seleção de jogos para Android.</p></div>
-<div><h3>🔒 Checkout</h3><p>Pagamento realizado na página de checkout da Mivvo.</p></div>
-<div><h3>🔥 Promoções</h3><p>Preços especiais nos jogos selecionados.</p></div>
-</div>
-</main>
-
-<footer>
-<div class="logo">ZIKA<span style="color:#55ff83">GAMES</span> 7</div>
-<p>Loja de Jogos Mobile</p>
-<p>© 2026 Zika Games 7 - Todos os direitos reservados.</p>
-</footer>
-
-<div class="drawer" id="carrinho">
-<button class="close" onclick="fecharCarrinho()">FECHAR ✕</button>
-<h2>🛒 MEU CARRINHO</h2>
-<div id="itens"></div>
-<div class="total">Total: <span id="total">R$ 0,00</span></div>
-<p class="note">Cada jogo possui um checkout individual. Para concluir a compra, clique no botão de checkout do produto escolhido. O carrinho organiza os produtos, mas não combina vários itens em um único pagamento.</p>
-</div>
-
-<script>
-const jogos=[
-{
-nome:"DFL 2027",
-imagem:"imagens/dfl.jpg",
-antigo:15,
-preco:12.90,
-desconto:"14%",
-link:"https://app.mivvo.com.br/checkout/01a16a5a-c253-72b9-8add-2ff5d6b1b895"
-},
-{
-nome:"EAFC 2027",
-imagem:"imagens/eafc.jpg",
-antigo:18.49,
-preco:15.90,
-desconto:"14%",
-link:"https://app.mivvo.com.br/checkout/01a1d28a-ea09-7243-88bb-ef4d2e22b79a"
-},
-{
-nome:"Euro Truck Simulator 2",
-imagem:"imagens/eurotruck.jpg",
-antigo:14.99,
-preco:11.90,
-desconto:"21%",
-link:"https://app.mivvo.com.br/checkout/01a1d7ed-6236-73f8-a28d-f39aec6aa050"
-},
-{
-nome:"EFootball PES 2027",
-imagem:"imagens/efootball.jpg",
-antigo:12.50,
-preco:9.90,
-desconto:"21%",
-link:"https://app.mivvo.com.br/checkout/01a1f9e7-5c85-73ba-8b63-f40cbc858a34"
-},
-{
-nome:"Emulador Retrobox",
-imagem:"imagens/retrobox.jpg",
-antigo:20,
-preco:16.90,
-desconto:"16%",
-link:"https://app.mivvo.com.br/checkout/01a21a3e-38ee-7105-9e9c-f7b456bb4d6d"
-},
-{
-nome:"Complexo Favela",
-imagem:"imagens/favela.jpg",
-antigo:12.50,
-preco:9.90,
-desconto:"21%",
-link:"https://app.mivvo.com.br/checkout/01a22328-7cf6-7ab3-9cfe-43dd45875a10"
-},
-{
-nome:"PES 2027",
-imagem:"imagens/pes.jpg",
-antigo:14.99,
-preco:11.90,
-desconto:"21%",
-link:"https://app.mivvo.com.br/checkout/01a2377e-7b8e-78bc-8408-691320e6e1aa"
-},
-{
-nome:"Simulador de Fazenda Mobile",
-imagem:"imagens/fazenda.jpg",
-antigo:13.49,
-preco:10.90,
-desconto:"19%",
-link:"https://app.mivvo.com.br/checkout/01a23806-7dcd-7548-a3ab-e4f87db6b876"
-}
-];
-
-const dinheiro=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const lista=document.getElementById("lista");
-let carrinho=[];
-
-jogos.forEach((j,i)=>{
-lista.innerHTML+=`
-<article class="card">
-<img src="${j.imagem}" alt="${j.nome}" loading="lazy">
-<div class="info">
-<span class="tag">🔥 ${j.desconto} DE DESCONTO</span>
-<h3>${j.nome}</h3>
-<div class="old">De ${dinheiro(j.antigo)}</div>
-<div class="price">${dinheiro(j.preco)}</div>
-<div class="discount">OFERTA ESPECIAL</div>
-<div class="actions">
-<a class="buy" href="${j.link}" target="_blank" rel="noopener">COMPRAR</a>
-<button class="add" onclick="adicionar(${i})">+ CARRINHO</button>
-</div>
-</div>
-</article>`;
-});
-
-function adicionar(i){
-carrinho.push(i);
-atualizar();
-abrirCarrinho();
-}
-
-function remover(pos){
-carrinho.splice(pos,1);
-atualizar();
-}
-
-function atualizar(){
-document.getElementById("quantidade").textContent=carrinho.length;
-document.getElementById("total").textContent=dinheiro(
-carrinho.reduce((s,i)=>s+jogos[i].preco,0)
-);
-
-document.getElementById("itens").innerHTML=carrinho.map((i,pos)=>`
-<div class="item">
-<div>
-<strong>${jogos[i].nome}</strong><br>
-<span style="color:#55ff83">${dinheiro(jogos[i].preco)}</span>
-<br><a href="${jogos[i].link}" target="_blank" rel="noopener" style="color:#55ff83;font-size:12px">IR AO CHECKOUT</a>
-</div>
-<button onclick="remover(${pos})">REMOVER</button>
-</div>
-`).join("") || "<p>Seu carrinho está vazio.</p>";
-}
-
-function abrirCarrinho(){
-document.getElementById("carrinho").classList.add("active");
-}
-function fecharCarrinho(){
-document.getElementById("carrinho").classList.remove("active");
-}
-
-// Contador de campanha: 24 horas por navegador.
-// Não representa uma data oficial de vencimento dos preços.
-const chave="zika_inicio_promocao";
-let inicio=Number(localStorage.getItem(chave));
-if(!inicio){inicio=Date.now();localStorage.setItem(chave,inicio)}
-const fim=inicio+86400000;
-
-function contar(){
-let restante=Math.max(0,fim-Date.now());
-let h=Math.floor(restante/3600000);
-let m=Math.floor(restante%3600000/60000);
-let s=Math.floor(restante%60000/1000);
-document.getElementById("contador").textContent=
-[h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
-}
-contar();
-setInterval(contar,1000);
-atualizar();
-</script>
-
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;background:#07111f;color:#f5f7fa;font-family:Arial,sans-serif}
+header{padding:18px 5%;background:#081523;border-bottom:1px solid #24435c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo span,.green{color:#62f27e}nav a{color:white;text-decoration:none;margin-left:16px;font-size:13px;font-weight:bold}
+.hero{padding:55px 6%;background:linear-gradient(120deg,#12334b,#07111f)}.wrap{max-width:1100px;margin:auto}
+.pill{display:inline-block;background:#123d31;color:#7bff9d;border:1px solid #2fbb70;border-radius:25px;padding:8px 14px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.04;max-width:760px;margin:18px 0}
+.hero p{max-width:650px;color:#c4d2df;line-height:1.7}
+.btn{display:inline-block;margin:12px 8px 0 0;padding:14px 20px;border-radius:10px;background:#65ef80;color:#062414;text-decoration:none;font-weight:900}
+.promo{margin:24px auto;max-width:1100px;padding:20px;text-align:center;border:1px solid #238d59;border-radius:15px;background:#123d32}
+.promo strong{color:#79ff98;font-size:18px}.promo p{margin:8px 0 0;font-size:13px}
+main{max-width:1200px;margin:35px auto;padding:0 20px}.sub{color:#a9bac9;margin-top:5px}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{position:relative;overflow:hidden;border:1px solid #29465e;border-radius:15px;background:#11263a;display:flex;flex-direction:column}
+.card img{width:100%;height:170px;object-fit:cover;background:#18364b}.fallback{display:none;height:170px;place-items:center;color:#7892a8;background:#18364b;font-size:12px}
+.discount{position:absolute;top:12px;left:12px;background:#65f181;color:#092315;padding:7px 10px;border-radius:8px;font-size:11px;font-weight:900}
+.info{padding:15px;display:flex;flex-direction:column;flex:1}.info h2{font-size:17px;margin:0 0 8px}.info small{color:#a9bac9}.info del{font-size:13px;color:#a8b3bf;margin-top:15px}
+.price{font-size:27px;color:#69f58a;margin-top:5px}.saving{margin:4px 0 15px}
+.buy{margin-top:auto;display:block;text-align:center;background:#65ef80;color:#062414;text-decoration:none;padding:13px 8px;border-radius:9px;font-size:13px;font-weight:900}
+.note{margin:28px 0;padding:18px;border:1px solid #29465e;border-radius:12px;color:#bdcbd8;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:25px;background:#050b12;color:#8295a8;font-size:12px}footer a{color:#8fc6ff;margin:0 8px;text-decoration:none}
+@media(max-width:900px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{padding:14px 4%}.logo{font-size:18px}nav a{margin-left:8px;font-size:11px}.hero{padding:40px 5%}.games{gap:10px}.card img,.fallback{height:130px}.info{padding:10px}.info h2{font-size:14px}.price{font-size:22px}.buy{font-size:11px}}
+</style></head><body>
+<header><div class="logo">ZIKA<span>GAMES</span> 7</div><nav><a href="#inicio">INÍCIO</a><a href="#jogos">JOGOS</a><a href="#ofertas">OFERTAS</a></nav></header>
+<section class="hero" id="inicio"><div class="wrap"><span class="pill">⚡ LOJA DE JOGOS MOBILE</span>
+<h1>SEU PRÓXIMO JOGO ESTÁ <span class="green">AQUI!</span></h1>
+<p>Confira nossa seleção de jogos para Android, aproveite os preços promocionais e escolha sua próxima aventura. Acesse o checkout de cada produto para concluir sua compra.</p>
+<a class="btn" href="#jogos">VER TODOS OS JOGOS ↗</a><a class="btn" href="#ofertas">CONFERIR OFERTAS</a></div></section>
+<section class="promo" id="ofertas"><strong>🔥 MEGA PROMOÇÃO ZIKA GAMES 7 — 15% DE DESCONTO</strong><p>Oferta aplicada sobre os preços originais informados.</p></section>
+<main id="jogos"><h2>🎮 JOGOS EM DESTAQUE</h2><p class="sub">Confira os oito jogos e seus preços na ordem correta.</p>
+<section class="games"><article class="card">
+<img src="imagens/dfl.jpg" alt="DFL 2027" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="fallback">IMAGEM DO JOGO</div><span class="discount">🔥 15% OFF</span>
+<div class="info"><h2>⚽ DFL 2027</h2><small>Oferta especial para Android</small>
+<del>De R$ 15,00</del><strong class="price">R$ 12,75</strong>
+<small class="saving">Preço promocional • 15% de desconto</small>
+<a class="buy" href="https://app.mivvo.com.br/checkout/01a16a5a-c253-72b9-8add-2ff5d6b1b895" target="_blank" rel="noopener">COMPRAR AGORA</a></div></article>\n<article class="card">
+<img src="imagens/eafc.jpg" alt="EAFC 2027" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="fallback">IMAGEM DO JOGO</div><span class="discount">🔥 15% OFF</span>
+<div class="info"><h2>🏆 EAFC 2027</h2><small>Oferta especial para Android</small>
+<del>De R$ 18,49</del><strong class="price">R$ 15,72</strong>
+<small class="saving">Preço promocional • 15% de desconto</small>
+<a class="buy" href="https://app.mivvo.com.br/checkout/01a1d28a-ea09-7243-88bb-ef4d2e22b79a" target="_blank" rel="noopener">COMPRAR AGORA</a></div></article>\n<article class="card">
+<img src="imagens/eurotruck.jpg" alt="Euro Truck Simulator 2" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="fallback">IMAGEM DO JOGO</div><span class="discount">🔥 15% OFF</span>
+<div class="info"><h2>🚛 Euro Truck Simulator 2</h2><small>Oferta especial para Android</small>
+<del>De R$ 14,99</del><strong class="price">R$ 12,74</strong>
+<small class="saving">Preço promocional • 15% de desconto</small>
+<a class="buy" href="https://app.mivvo.com.br/checkout/01a1d7ed-6236-73f8-a28d-f39aec6aa050" target="_blank" rel="noopener">COMPRAR AGORA</a></div></article>\n<article class="card">
+<img src="imagens/efootball.jpg" alt="EFootball PES 2027" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="fallback">IMAGEM DO JOGO</div><span class="discount">🔥 15% OFF</span>
+<div class="info"><h2>⚽ EFootball PES 2027</h2><small>Oferta especial para Android</small>
+<del>De R$ 12,50</del><strong class="price">R$ 10,63</strong>
+<small class="saving">Preço promocional • 15% de desconto</small>
+<a class="buy" href="https://app.mivvo.com.br/checkout/01a1f9e7-5c85-73ba-8b63-f40cbc858a34" target="_blank" rel="noopener">COMPRAR AGORA</a></div></article>\n<article class="card">
+<img src="imagens/retrobox.jpg" alt="Emulador Retrobox" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="fallback">IMAGEM DO JOGO</div><span class="discount">🔥 15% OFF</span>
+<div class="info"><h2>🕹️ Emulador Retrobox</h2><small>Oferta especial para Android</small>
+<del>De R$ 20,00</del><strong class="price">R$ 17,00</strong>
+<small class="saving">Preço promocional • 15% de desconto</small>
+<a class="buy" href="https://app.mivvo.com.br/checkout/01a21a3e-38ee-7105-9e9c-f7b456bb4d6d" target="_blank" rel="noopener">COMPRAR AGORA</a></div></article>\n<article class="card">
+<img src="imagens/favela.jpg" alt="Complexo Favela" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="fallback">IMAGEM DO JOGO</div><span class="discount">🔥 15% OFF</span>
+<div class="info"><h2>🎮 Complexo Favela</h2><small>Oferta especial para Android</small>
+<del>De R$ 12,50</del><strong class="price">R$ 10,63</strong>
+<small class="saving">Preço promocional • 15% de desconto</small>
+<a class="buy" href="https://app.mivvo.com.br/checkout/01a22328-7cf6-7ab3-9cfe-43dd45875a10" target="_blank" rel="noopener">COMPRAR AGORA</a></div></article>\n<article class="card">
+<img src="imagens/pes.jpg" alt="PES 2027" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="fallback">IMAGEM DO JOGO</div><span class="discount">🔥 15% OFF</span>
+<div class="info"><h2>⚽ PES 2027</h2><small>Oferta especial para Android</small>
+<del>De R$ 14,99</del><strong class="price">R$ 12,74</strong>
+<small class="saving">Preço promocional • 15% de desconto</small>
+<a class="buy" href="https://app.mivvo.com.br/checkout/01a2377e-7b8e-78bc-8408-691320e6e1aa" target="_blank" rel="noopener">COMPRAR AGORA</a></div></article>\n<article class="card">
+<img src="imagens/fazenda.jpg" alt="Simulador de Fazenda Mobile" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="fallback">IMAGEM DO JOGO</div><span class="discount">🔥 15% OFF</span>
+<div class="info"><h2>🚜 Simulador de Fazenda Mobile</h2><small>Oferta especial para Android</small>
+<del>De R$ 13,49</del><strong class="price">R$ 11,47</strong>
+<small class="saving">Preço promocional • 15% de desconto</small>
+<a class="buy" href="https://app.mivvo.com.br/checkout/01a23806-7dcd-7548-a3ab-e4f87db6b876" target="_blank" rel="noopener">COMPRAR AGORA</a></div></article></section>
+<div class="note"><b>Importante sobre as imagens:</b> este arquivo procura as fotos dentro da pasta <b>imagens</b>. No GitHub, mantenha a pasta imagens junto com index.html e coloque nela os arquivos: dfl.jpg, eafc.jpg, eurotruck.jpg, efootball.jpg, retrobox.jpg, favela.jpg, pes.jpg e fazenda.jpg.</div>
+</main><footer>© 2026 Zika Games 7 — Loja de Jogos Mobile<br><br><a href="sobre.html">Sobre nós</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></footer>
+</body></html>
